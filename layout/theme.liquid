@@ -1,0 +1,71 @@
+<!doctype html>
+<html
+  {% if request.design_mode %}
+    class="shopify-design-mode"
+  {% endif %}
+  lang="{{ request.locale.iso_code }}"
+  dir="{{ request.locale.direction | default: 'ltr' }}"
+>
+  <head>
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- else -%}
+      <link rel="icon" href="{{ 'lb-favicon.svg' | asset_url }}" type="image/svg+xml">
+    {%- endif -%}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#F6F5EF">
+
+    {%- render 'meta-tags' -%}
+
+    <link rel="preload" href="{{ 'lb-campaign-hero.png' | asset_url }}" as="image">
+    {{ 'lb.css' | asset_url | stylesheet_tag }}
+    <script>
+      window.LB_LOCALIZATION = {
+        languages: [{% for l in localization.available_languages %}{"iso": {{ l.iso_code | json }}, "name": {{ l.endonym_name | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+        countries: [{% for c in localization.available_countries %}{"iso": {{ c.iso_code | json }}, "name": {{ c.name | json }}, "currency": {{ c.currency.iso_code | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+        language: {{ localization.language.iso_code | json }},
+        country: {% if localization.country %}{{ localization.country.iso_code | json }}{% else %}null{% endif %},
+        currency: {{ localization.country.currency.iso_code | default: shop.currency | json }},
+        currencies: {{ localization.available_countries | map: 'currency' | map: 'iso_code' | uniq | json }}
+      };
+      window.LB_I18N = {% render 'lb-i18n' %};
+    </script>
+    <script src="{{ 'lb.js' | asset_url }}" type="module"></script>
+
+    {% if request.design_mode %}
+      {%- render 'theme-editor' -%}
+    {% endif %}
+
+    {{ content_for_header }}
+  </head>
+
+  <body id="top">
+    <a class="skip" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
+
+    <div class="page-wrapper">
+      <div id="header-group">
+        {% sections 'header-group' %}
+      </div>
+
+      <main
+        id="MainContent"
+        class="content-for-layout"
+        role="main"
+        data-template="{{ template }}"
+      >
+        {{ content_for_layout }}
+      </main>
+
+      {% sections 'footer-group' %}
+    </div>
+
+    <dialog id="panel" aria-labelledby="panel-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
