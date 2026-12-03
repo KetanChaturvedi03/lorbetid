@@ -1,0 +1,146 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "lb-hero",
+      "settings": {}
+    },
+    "store_edits": {
+      "type": "lb-store-edits",
+      "settings": {
+        "subheading": ""
+      }
+    },
+    "featured_products": {
+      "type": "lb-featured-products",
+      "settings": {
+        "collection": "gid://shopify/collection/695779492177",
+        "products": []
+      }
+    },
+    "store_feature": {
+      "type": "lb-store-feature",
+      "settings": {}
+    },
+    "best_sellers": {
+      "type": "lb-best-sellers",
+      "settings": {
+        "products": [
+          "shorts-robert",
+          "shorts-astrid",
+          "mint-romper",
+          "tapered-pants"
+        ]
+      }
+    },
+    "customer_reviews": {
+      "type": "lb-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Tyget är genuint imponerande — mjukt, gediget och ser fortfarande nytt ut efter otaliga tvättar. Värt varje krona.",
+            "author": "Emma L.",
+            "detail": "Verifierad köpare"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Äntligen plagg som min dotter inte vill ta av sig. Passformen är generös utan att se oversized ut, och färgerna håller sig snygga.",
+            "author": "Sara M.",
+            "detail": "Verifierad köpare"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "stars": 4,
+            "quote": "Beställde de avsmalnande byxorna och onepiecen — leveransen var snabb och förpackningen kändes genomtänkt. Storleksguiden stämde dessutom.",
+            "author": "Johan K.",
+            "detail": "Verifierad köpare"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Man märker att de är designade av någon som klär barn varje dag. Lätta att ta på, lätta att röra sig i, lätta att tvätta.",
+            "author": "Linnea A.",
+            "detail": "Verifierad köpare"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Vår andra beställning redan. Shortsen överlevde en hel sommar av lek och ser fortfarande bra ut — ovanligt för barnkläder.",
+            "author": "Maria S.",
+            "detail": "Verifierad köpare"
+          }
+        }
+      },
+      "block_order": ["review_1", "review_2", "review_3", "review_4", "review_5"],
+      "settings": {}
+    },
+    "store_help": {
+      "type": "lb-help",
+      "blocks": {
+        "size_guide": {
+          "type": "link",
+          "settings": {
+            "title": "Storleksguide",
+            "text": "Så tar du dina mått.",
+            "link": "shopify://pages/size-guide"
+          }
+        },
+        "delivery": {
+          "type": "link",
+          "settings": {
+            "title": "Leverans & returer",
+            "text": "Butikspolicyer och fraktinformation.",
+            "link": "shopify://pages/faq"
+          }
+        },
+        "contact": {
+          "type": "link",
+          "settings": {
+            "title": "Hör av dig",
+            "text": "Frågor om ett plagg? Börja här.",
+            "link": "shopify://pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "size_guide",
+        "delivery",
+        "contact"
+      ],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "lb-newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "store_edits",
+    "featured_products",
+    "store_feature",
+    "best_sellers",
+    "customer_reviews",
+    "store_help",
+    "newsletter"
+  ]
+}

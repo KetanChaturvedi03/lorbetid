@@ -1,0 +1,84 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "lb-page-faq",
+      "blocks": {
+        "faq_sizing": {
+          "type": "question",
+          "settings": {
+            "category": "Sizing",
+            "question": "How do I find my size?",
+            "answer": "Use a soft measuring tape and keep it level without pulling it tight. Product-specific measurements and model sizing are being finalised.",
+            "link": "shopify://pages/size-guide"
+          }
+        },
+        "faq_delivery": {
+          "type": "question",
+          "settings": {
+            "category": "Delivery",
+            "question": "Where do you ship, and how long does it take?",
+            "answer": "We currently ship within Sweden only. Shipping is 49kr — free on orders over 349kr.",
+            "link": "shopify://pages/shipping"
+          }
+        },
+        "faq_returns": {
+          "type": "question",
+          "settings": {
+            "category": "Returns",
+            "question": "What is your returns policy?",
+            "answer": "The return window, eligibility and process are in our full returns policy.",
+            "link": "shopify://pages/refund-policy"
+          }
+        },
+        "faq_care": {
+          "type": "question",
+          "settings": {
+            "category": "Product & Care",
+            "question": "How should I care for my pieces?",
+            "answer": "Fabric composition and care instructions are listed for each product. Always follow the garment care label.",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "faq_payments": {
+          "type": "question",
+          "settings": {
+            "category": "Payments",
+            "question": "Which payment methods can I use?",
+            "answer": "Supported payment methods are displayed at checkout.",
+            "link": "shopify://pages/faq"
+          }
+        },
+        "faq_orders": {
+          "type": "question",
+          "settings": {
+            "category": "Orders",
+            "question": "Can I place an order here?",
+            "answer": "Yes — add your pieces to the bag and check out securely through Shopify.",
+            "link": "shopify://pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "faq_sizing",
+        "faq_delivery",
+        "faq_returns",
+        "faq_care",
+        "faq_payments",
+        "faq_orders"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

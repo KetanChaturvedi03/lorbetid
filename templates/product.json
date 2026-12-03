@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "lb-main-product",
+      "blocks": {
+        "faq_sizing": {
+          "type": "faq",
+          "settings": {
+            "question": "Hur hittar jag min storlek?",
+            "answer": "Använd ett mjukt måttband och håll det plant utan att dra åt. Se storleksguiden för mättips.",
+            "link": "shopify://pages/size-guide"
+          }
+        },
+        "faq_delivery": {
+          "type": "faq",
+          "settings": {
+            "question": "Vart skickar ni, och hur lång tid tar det?",
+            "answer": "Vi skickar för närvarande endast inom Sverige. Frakt 49 kr — fri frakt på ordrar över 349 kr.",
+            "link": "shopify://pages/shipping"
+          }
+        },
+        "faq_returns": {
+          "type": "faq",
+          "settings": {
+            "question": "Vad gäller för returer?",
+            "answer": "Full returperiod, villkor och process finns i vår returpolicy.",
+            "link": "shopify://pages/refund-policy"
+          }
+        },
+        "faq_care": {
+          "type": "faq",
+          "settings": {
+            "question": "Hur sköter jag mina plagg?",
+            "answer": "Material och skötselråd finns angivet för varje produkt. Följ alltid plaggets tvättråd.",
+            "link": "shopify://pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "faq_sizing",
+        "faq_delivery",
+        "faq_returns",
+        "faq_care"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

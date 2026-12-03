@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "lb-info-page",
+      "settings": {
+        "heading": "Shipping",
+        "notice": "We currently ship within Sweden only. Shipping is 49kr — free on orders over 349kr. Delivery estimates will be confirmed at checkout."
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "lb-info-page",
+      "settings": {
+        "heading": "Returns",
+        "notice": "Return window, item eligibility, return costs and instructions are being finalised. The full policy will be published before orders open."
+      }
+    }
+  },
+  "order": ["main"]
+}
