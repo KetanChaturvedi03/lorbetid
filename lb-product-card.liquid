@@ -1,0 +1,62 @@
+{%- doc -%}
+  Renders a product card matching the LORBETID storefront design.
+  @param {object} product - The product to render.
+{%- enddoc -%}
+{%- liquid
+  assign card_color = ''
+  assign card_hex = '#bbb8ad'
+  for option in product.options_with_values
+    assign opt_name = option.name | downcase
+    if opt_name == 'color' or opt_name == 'colour' or opt_name == 'färg' or opt_name == 'farg'
+      assign card_color = option.values[0]
+    endif
+  endfor
+  if card_color == '' and product.metafields.custom.color.value != blank
+    assign card_color = product.metafields.custom.color.value
+  endif
+  assign color_key = card_color | downcase | strip
+  case color_key
+    when 'plum'
+      assign card_hex = '#493044'
+    when 'navy'
+      assign card_hex = '#14273e'
+    when 'black', 'svart'
+      assign card_hex = '#171717'
+    when 'mint'
+      assign card_hex = '#c6e8d0'
+    when 'white', 'ivory', 'vit'
+      assign card_hex = '#eeeeee'
+    when 'grey', 'gray', 'grå', 'gra'
+      assign card_hex = '#8e8b88'
+    when 'forest', 'green', 'grön', 'gron'
+      assign card_hex = '#204b39'
+    when 'taupe'
+      assign card_hex = '#9e9085'
+    when 'marinblå', 'blå', 'bla'
+      assign card_hex = '#14273e'
+    when 'beige', 'sand'
+      assign card_hex = '#d8cfc2'
+  endcase
+-%}
+<article class="product-card" data-product-card="{{ product.handle }}" data-type="{{ product.type | escape }}" data-name="{{ product.title | escape }}" data-price="{{ product.price }}">
+  <a class="product-image" href="{{ product.url }}">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 1200 }}" {% if product.images[1] %}data-hover="{{ product.images[1] | image_url: width: 1200 }}"{% endif %} width="1200" height="1500" loading="lazy" alt="{{ card_color | append: ' ' | append: product.title | strip | escape }}">
+      {%- if product.images[1] -%}
+        <img class="hover-image" src="{{ product.images[1] | image_url: width: 1200 }}" width="1200" height="1500" loading="lazy" alt="Alternate view">
+      {%- endif -%}
+    {%- else -%}
+      <img src="{{ 'lb-campaign-hero.png' | asset_url }}" width="1200" height="1500" loading="lazy" alt="{{ product.title | escape }}">
+    {%- endif -%}
+    <span class="view-product" aria-hidden="true">Explore the piece {% render 'lb-icon', name: 'arrow' %}</span>
+  </a>
+  <div class="card-heading">
+    <a href="{{ product.url }}">{{ product.title }}</a>
+    {%- if card_color != '' -%}<span class="swatch" style="--swatch:{{ card_hex }}" title="{{ card_color | escape }}"></span>{%- endif -%}
+  </div>
+  <p class="card-meta">{% if product.price == 0 or product.price == blank %}Price to be confirmed{% else %}{{ product.price | money }}{% endif %}</p>
+  {%- if card_color != '' -%}
+    <div class="card-colour"><span class="swatch" style="--swatch:{{ card_hex }}" title="{{ card_color | escape }}"></span><span>{{ card_color }}</span></div>
+  {%- endif -%}
+  <button class="card-add" data-quick-add="{{ product.handle }}">{{ 'lorbetid.common.add_to_cart' | t }} {% render 'lb-icon', name: 'arrow' %}</button>
+</article>

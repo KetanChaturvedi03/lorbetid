@@ -1,0 +1,36 @@
+{%- doc -%}
+  Renders launch-preview product cards matching the LORBETID reference design.
+  Used only when no real products/collection are configured or exist yet.
+  @param {number} [count] - How many cards to render (default 6).
+  @param {string} [variant] - 'best' uses the Best Sellers order; default is the featured six.
+  @param {array} [rows] - Pre-filtered '|'-delimited rows: handle|name|gender|type|color|hex|file.
+{%- enddoc -%}
+{%- liquid
+  assign card_count = count | default: 250 | plus: 0
+  if rows
+    assign demo_rows = rows
+  elsif variant == 'best'
+    assign demo_rows = 'plum-halter-set|Halter Bra & Shorts Set|women|Sets|Plum|#493044|lb-1777548497992-15.webp~green-set|Short-sleeve Top & Leggings|women|Sets|Forest|#204b39|lb-1777544363600-10.webp~two-in-one-shorts|2-in-1 Training Shorts|men|Shorts|Black|#171717|lb-1776913319550-1.webp~mint-romper|Short Romper|women|Rompers|Mint|#c6e8d0|lb-1786699545311-6.webp' | split: '~'
+  else
+    assign demo_rows = 'plum-halter-set|Halter Bra & Shorts Set|women|Sets|Plum|#493044|lb-1777548497992-15.webp~green-set|Short-sleeve Top & Leggings|women|Sets|Forest|#204b39|lb-1777544363600-10.webp~mint-romper|Short Romper|women|Rompers|Mint|#c6e8d0|lb-1786699545311-6.webp~flared-leggings|Flared Leggings|women|Leggings|Grey|#767582|lb-1777270958066-3.webp~two-in-one-shorts|2-in-1 Training Shorts|men|Shorts|Black|#171717|lb-1776913319550-1.webp~mint-shorts|High-waist Shorts|women|Shorts|Mint|#c6e8d0|lb-1777080516192-25.webp' | split: '~'
+  endif
+-%}
+{%- for row in demo_rows limit: card_count -%}
+  {%- assign f = row | split: '|' -%}
+  {%- if f[0] == blank -%}{% continue %}{%- endif -%}
+  {%- assign demo_product = all_products[f[0]] -%}
+  {%- assign demo_url = demo_product.url | default: routes.all_products_collection_url -%}
+  <article class="product-card" data-product-card="{{ f[0] }}" data-type="{{ f[3] | escape }}" data-name="{{ f[1] | escape }}" data-price="">
+    <a class="product-image" href="{{ demo_url }}">
+      <img src="{{ f[6] | asset_url }}" width="1200" height="1500" loading="lazy" alt="{{ f[4] | append: ' ' | append: f[1] | strip | escape }}">
+      <span class="view-product" aria-hidden="true">Explore the piece {% render 'lb-icon', name: 'arrow' %}</span>
+    </a>
+    <div class="card-heading">
+      <a href="{{ demo_url }}">{{ f[1] }}</a>
+      <span class="swatch" style="--swatch:{{ f[5] }}" title="{{ f[4] | escape }}"></span>
+    </div>
+    <p class="card-meta">{{ 'lorbetid.common.price_tbc' | t }}</p>
+    <div class="card-colour"><span class="swatch" style="--swatch:{{ f[5] }}" title="{{ f[4] | escape }}"></span><span>{{ f[4] }}</span></div>
+    <button class="card-add" data-quick-add="{{ f[0] }}">Add to cart {% render 'lb-icon', name: 'arrow' %}</button>
+  </article>
+{%- endfor -%}

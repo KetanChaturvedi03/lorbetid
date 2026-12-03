@@ -1,0 +1,11 @@
+{%- doc -%}
+  Renders the LORBETID wordmark inside the cropped logo window.
+  @param {string} [variant] - 'beige' (black text on beige, for light surfaces) or 'black' (beige text on black).
+{%- enddoc -%}
+{%- liquid
+  assign logo_variant = variant | default: 'beige'
+  assign logo_file = 'lb-logo-' | append: logo_variant | append: '.png'
+-%}
+<a href="{{ routes.root_url }}" class="logo-window" aria-label="LORBETID home">
+  <img src="{{ logo_file | asset_url }}" alt="LORBETID" width="2000" height="2000">
+</a>
