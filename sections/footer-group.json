@@ -1,0 +1,20 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "lb_footer": {
+      "type": "lb-footer",
+      "settings": {
+        "menu_shop": "footer-shop",
+        "menu_help": "footer-help",
+        "menu_company": "footer-company",
+        "bottom_badge": "LORBETID.COM",
+        "social_instagram": "https://www.instagram.com/lorbetid/",
+        "social_tiktok": "https://www.tiktok.com/@lorbetid?_r=1&_t=ZN-9AwJv8g8Ji2"
+      }
+    }
+  },
+  "order": [
+    "lb_footer"
+  ]
+}

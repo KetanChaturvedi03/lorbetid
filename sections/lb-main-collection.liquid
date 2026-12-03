@@ -1,0 +1,180 @@
+{%- liquid
+  assign kind = collection.handle
+  case kind
+    when 'women'
+      assign collection_title = 'The women’s edit.'
+      assign collection_number = '01'
+      assign campaign_fallback = 'lb-1777544363600-10.webp'
+    when 'men'
+      assign collection_title = 'The men’s edit.'
+      assign collection_number = '02'
+      assign campaign_fallback = 'lb-1776913319550-1.webp'
+    when 'sets'
+      assign collection_title = 'Matching sets.'
+      assign collection_number = '01'
+      assign campaign_fallback = 'lb-1787560695167-6.webp'
+    when 'new-in'
+      assign collection_title = 'The first drop.'
+      assign collection_number = '01'
+      assign campaign_fallback = 'lb-1777544363600-10.webp'
+    else
+      assign collection_title = collection.title
+      assign collection_number = '01'
+      assign campaign_fallback = 'lb-1777544363600-10.webp'
+  endcase
+
+  if collection.description != blank
+    assign collection_subtitle = collection.description | strip_html
+  elsif kind == 'men'
+    assign collection_subtitle = 'lorbetid.common.sub_men' | t
+  elsif kind == 'sets'
+    assign collection_subtitle = 'lorbetid.common.sub_sets' | t
+  else
+    assign collection_subtitle = 'lorbetid.common.sub_women' | t
+  endif
+
+  assign campaign_alt = collection_title | append: ' — LORBETID'
+
+  assign use_demo = false
+  if collection.products.size == 0
+    assign use_demo = true
+  endif
+
+  assign demo_str = ''
+  if use_demo
+    assign demo_master = 'plum-halter-set|Halter Bra & Shorts Set|women|Sets|Plum|#493044|lb-1777548497992-15.webp~navy-halter-set|Halter Bra & Shorts Set|women|Sets|Navy|#14273e|lb-1787560695167-6.webp~halter-tank|Halter Tank|women|Tops & Bras|Black|#171717|lb-1777084786340-8.webp~two-in-one-shorts|2-in-1 Training Shorts|men|Shorts|Black|#171717|lb-1776913319550-1.webp~mint-romper|Short Romper|women|Rompers|Mint|#c6e8d0|lb-1786699545311-6.webp~white-romper|Open-back Romper|women|Rompers|White|#eeeeee|lb-1786699522489-0.webp~grey-set|Contrast Trim Set|women|Sets|Grey|#8e8b88|lb-1777279568104-1-med.webp~pocket-shorts|Pocket Training Shorts|men|Shorts|Black|#171717|lb-1776911382917-0.webp~plum-leggings|High-waist Leggings|women|Leggings|Plum|#493044|lb-1777020186324-19.webp~mint-shorts|High-waist Shorts|women|Shorts|Mint|#c6e8d0|lb-1777080516192-25.webp~tapered-pants|Tapered Training Pants|men|Pants|Black|#171717|lb-1776914457925-1-med.webp~belted-pants|Belted Training Pants|men|Pants|Black|#171717|lb-1776922722411-0-med.webp~zip-pocket-pants|Zip-pocket Training Pants|men|Pants|Black|#171717|lb-1776925877424-0-med.webp~green-set|Short-sleeve Top & Leggings|women|Sets|Forest|#204b39|lb-1777544363600-10.webp~flared-leggings|Flared Leggings|women|Leggings|Grey|#767582|lb-1777270958066-3.webp~taupe-set|Off-shoulder Lounge Set|women|Sets|Taupe|#9e9085|lb-1786611817478-3.webp' | split: '~'
+    assign demo_types_str = ''
+    assign demo_count = 0
+    for row in demo_master
+      assign f = row | split: '|'
+      assign row_match = false
+      if kind == 'new-in'
+        assign row_match = true
+      elsif kind == 'sets' and f[3] == 'Sets'
+        assign row_match = true
+      elsif f[2] == kind
+        assign row_match = true
+      endif
+      if row_match
+        assign demo_str = demo_str | append: '~' | append: row
+        assign demo_types_str = demo_types_str | append: '~' | append: f[3]
+        assign demo_count = demo_count | plus: 1
+      endif
+    endfor
+    if demo_str != blank
+      assign demo_str = demo_str | remove_first: '~'
+      assign demo_types_str = demo_types_str | remove_first: '~'
+    endif
+    assign demo_rows = demo_str | split: '~'
+    assign demo_types = demo_types_str | split: '~' | uniq
+  endif
+-%}
+<section class="collection-campaign {% if kind == 'men' %}for-men{% else %}for-women{% endif %}">
+  {%- if collection.image -%}
+    <img src="{{ collection.image | image_url: width: 1600 }}" alt="{{ campaign_alt | escape }}" width="1600" height="900">
+  {%- else -%}
+    <img src="{{ campaign_fallback | asset_url }}" alt="{{ campaign_alt | escape }}" width="1200" height="1500">
+  {%- endif -%}
+  <div>
+    <span class="eyebrow">{{ 'lorbetid.common.premium_activewear' | t }}</span>
+    <h2>{{ collection_title }}</h2>
+    <p>{{ 'lorbetid.common.tagline_1' | t }} {{ 'lorbetid.common.tagline_2' | t }}</p>
+  </div>
+</section>
+
+<section class="section collection" data-kind="{{ kind }}">
+  <div class="collection-heading">
+    <span class="eyebrow">LORBETID / COLLECTION {{ collection_number }}</span>
+    <h1>{{ collection_title }}</h1>
+    <p>{{ collection_subtitle }}</p>
+  </div>
+
+  {%- paginate collection.products by 250 -%}
+    {%- if use_demo -%}
+      {%- assign all_types = demo_types -%}
+      {%- assign item_count = demo_count -%}
+    {%- else -%}
+      {%- assign order_handles = 'plum-halter-set,navy-halter-set,halter-tank,two-in-one-shorts,mint-romper,white-romper,grey-set,pocket-shorts,plum-leggings,mint-shorts,tapered-pants,belted-pants,zip-pocket-pants,green-set,flared-leggings,taupe-set' | split: ',' -%}
+      {%- assign type_str = '' -%}
+      {%- for h in order_handles -%}
+        {%- assign match = collection.products | where: 'handle', h -%}
+        {%- for product in match -%}
+          {%- assign type_str = type_str | append: '~~' | append: product.type -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {%- for product in collection.products -%}
+        {%- unless order_handles contains product.handle -%}
+          {%- assign type_str = type_str | append: '~~' | append: product.type -%}
+        {%- endunless -%}
+      {%- endfor -%}
+      {%- assign all_types = type_str | remove_first: '~~' | split: '~~' | uniq -%}
+      {%- assign item_count = collection.products.size -%}
+    {%- endif -%}
+    <div class="filter-bar">
+      <div class="filter-chips" role="group" aria-label="Product category">
+        <button class="chip active" data-category="All" aria-pressed="true">{{ 'lorbetid.common.all' | t }}</button>
+        {%- for type in all_types -%}
+          {%- if type != blank -%}
+            <button class="chip" data-category="{{ type | escape }}" aria-pressed="false">{{ type }}</button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <label class="sort-label">{{ 'lorbetid.common.sort' | t }}
+        <select id="sort">
+          <option value="featured">{{ 'lorbetid.common.featured' | t }}</option>
+          <option value="az">{{ 'lorbetid.common.name_az' | t }}</option>
+          <option value="za">{{ 'lorbetid.common.name_za' | t }}</option>
+          <option value="low" disabled>{{ 'lorbetid.common.price_awaiting' | t }}</option>
+        </select>
+      </label>
+    </div>
+    <p class="result-count" role="status">{{ 'lorbetid.common.pieces' | t: count: item_count }}</p>
+    <div id="collection-results">
+      <div class="product-grid {% if kind == 'men' %}men-edit{% endif %}">
+        {%- if use_demo -%}
+          {% render 'lb-demo-products', rows: demo_rows %}
+        {%- else -%}
+          {%- assign order_handles = 'plum-halter-set,navy-halter-set,halter-tank,two-in-one-shorts,mint-romper,white-romper,grey-set,pocket-shorts,plum-leggings,mint-shorts,tapered-pants,belted-pants,zip-pocket-pants,green-set,flared-leggings,taupe-set' | split: ',' -%}
+          {%- for h in order_handles -%}
+            {%- assign match = collection.products | where: 'handle', h -%}
+            {%- for product in match -%}
+              {% render 'lb-product-card', product: product %}
+            {%- endfor -%}
+          {%- endfor -%}
+          {%- for product in collection.products -%}
+            {%- unless order_handles contains product.handle -%}
+              {% render 'lb-product-card', product: product %}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endpaginate -%}
+</section>
+
+{%- if kind == 'men' or kind == 'women' -%}
+  <section class="newsletter">
+    <div>
+      <h2>{{ 'lorbetid.common.more_coming' | t }}</h2>
+      <p>{{ 'lorbetid.common.newsletter_text' | t }}</p>
+    </div>
+    {%- form 'customer' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label for="newsletter-email-collection">{{ 'lorbetid.common.email_address' | t }}</label>
+      <div class="inline-form">
+        <input id="newsletter-email-collection" name="contact[email]" type="email" placeholder="{{ 'lorbetid.common.your_email' | t }}" required autocomplete="email">
+        <button class="button" type="submit">{{ 'lorbetid.common.join_list' | t }} {% render 'lb-icon', name: 'arrow' %}</button>
+      </div>
+      <p class="small"><a href="/pages/privacy">{{ 'lorbetid.common.privacy' | t }}</a></p>
+      <p class="form-status" role="status">{%- if form.posted_successfully? -%}{{ 'lorbetid.common.on_list' | t }}{%- endif -%}</p>
+    {%- endform -%}
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

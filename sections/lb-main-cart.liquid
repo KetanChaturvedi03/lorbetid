@@ -1,0 +1,49 @@
+<section class="section narrow">
+  <span class="eyebrow">{{ 'lorbetid.common.your_bag' | t: count: cart.item_count }}</span>
+  <h1>{{ 'lorbetid.common.your_bag' | t: count: cart.item_count }}</h1>
+  {%- if cart.item_count > 0 -%}
+    <div class="cart-lines">
+      {%- for item in cart.items -%}
+        <article class="cart-line">
+          <a href="{{ item.url }}">
+            {%- if item.image -%}<img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.title | escape }}" width="120" height="150">{%- endif -%}
+          </a>
+          <div>
+            <a href="{{ item.url }}">{{ item.product.title }}</a>
+            <p class="small">{{ item.variant.title }}</p>
+            <p class="small">{{ item.final_line_price | money }}</p>
+            <div class="quantity">
+              <button data-qty="{{ item.key }}" data-delta="-1" aria-label="Decrease quantity" {% if item.quantity == 1 %}disabled{% endif %}>&#8722;</button>
+              <span aria-label="Quantity">{{ item.quantity }}</span>
+              <button data-qty="{{ item.key }}" data-delta="1" aria-label="Increase quantity">+</button>
+              <button class="remove" data-remove="{{ item.key }}">{{ 'lorbetid.common.remove' | t }}</button>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    <div class="cart-summary">
+      <div><strong>{{ 'lorbetid.common.subtotal' | t }}</strong><span>{{ cart.total_price | money }}</span></div>
+      <p class="small">{{ 'lorbetid.common.shipping_taxes_checkout' | t }}</p>
+      <a class="button" href="/checkout" style="width:100%">{{ 'lorbetid.common.checkout' | t }} {% render 'lb-icon', name: 'arrow' %}</a>
+      <a class="text-button" href="/collections/all" style="display:block">{{ 'lorbetid.common.continue_shopping' | t }}</a>
+      <a class="small" href="/pages/refund-policy">{{ 'lorbetid.common.returns_info' | t }}</a>
+    </div>
+  {%- else -%}
+    <div class="empty-state">
+      <span class="empty-icon">{% render 'lb-icon', name: 'bag' %}</span>
+      <h3>{{ 'lorbetid.common.bag_empty_title' | t }}</h3>
+      <p>{{ 'lorbetid.common.bag_empty' | t }}</p>
+      <a class="button" href="/collections/women">{{ 'lorbetid.common.shop_women' | t }}</a>
+      <a class="button" href="/collections/men">{{ 'lorbetid.common.shop_men' | t }}</a>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,104 @@
+<footer class="mock-footer">
+  <div class="footer-top">
+    <div>
+      {% render 'lb-logo', variant: 'beige' %}
+      <p>{{ 'lorbetid.common.tagline_1' | t }}<br>{{ 'lorbetid.common.tagline_2' | t }}</p>
+      {%- if section.settings.social_instagram != blank or section.settings.social_tiktok != blank or section.settings.social_facebook != blank or section.settings.social_youtube != blank -%}
+        <div class="social-icons">
+          {%- if section.settings.social_instagram != blank -%}
+            <a href="{{ section.settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+          {%- endif -%}
+          {%- if section.settings.social_tiktok != blank -%}
+            <a href="{{ section.settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 4c.4 2.6 2 4.3 4.5 4.6v3c-1.7 0-3.3-.5-4.5-1.4v6.6A6.3 6.3 0 1 1 8.7 10.5c.4 0 .9 0 1.3.1v3.1a3.2 3.2 0 1 0 2 3V4h3Z"/></svg></a>
+          {%- endif -%}
+          {%- if section.settings.social_facebook != blank -%}
+            <a href="{{ section.settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15.5 4H13a4 4 0 0 0-4 4v3H6.5v3H9v6h3v-6h2.6l.4-3H12V8a1.5 1.5 0 0 1 1.5-1.5h2V4Z"/></svg></a>
+          {%- endif -%}
+          {%- if section.settings.social_youtube != blank -%}
+            <a href="{{ section.settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" stroke="none"/></svg></a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div>
+      <h3>{{ 'lorbetid.common.shop' | t }}</h3>
+      {%- if section.settings.menu_shop != blank and linklists[section.settings.menu_shop].links.size > 0 -%}
+        {%- for link in linklists[section.settings.menu_shop].links -%}
+          <a class="footer-link" href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a class="footer-link" href="/collections/men">{{ 'lorbetid.nav.men' | t }}</a>
+        <a class="footer-link" href="/collections/women">{{ 'lorbetid.nav.women' | t }}</a>
+      {%- endif -%}
+    </div>
+    <div>
+      <h3>{{ 'lorbetid.common.help' | t }}</h3>
+      {%- if section.settings.menu_help != blank and linklists[section.settings.menu_help].links.size > 0 -%}
+        {%- for link in linklists[section.settings.menu_help].links -%}
+          <a class="footer-link" href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a class="footer-link" href="/pages/size-guide">{{ 'lorbetid.common.size_guide' | t }}</a>
+        <a class="footer-link" href="/pages/shipping">{{ 'lorbetid.common.shipping' | t }}</a>
+        <a class="footer-link" href="/pages/returns">{{ 'lorbetid.common.returns' | t }}</a>
+        <a class="footer-link" href="/pages/faq">FAQ</a>
+        <a class="footer-link" href="/pages/contact">{{ 'lorbetid.common.contact' | t }}</a>
+      {%- endif -%}
+    </div>
+    <div>
+      <h3>{{ 'lorbetid.common.company' | t }}</h3>
+      {%- if section.settings.menu_company != blank and linklists[section.settings.menu_company].links.size > 0 -%}
+        {%- for link in linklists[section.settings.menu_company].links -%}
+          <a class="footer-link" href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a class="footer-link" href="/pages/about">{{ 'lorbetid.common.about' | t }}</a>
+        <a class="footer-link" href="/pages/privacy">{{ 'lorbetid.common.privacy' | t }}</a>
+        <a class="footer-link" href="/pages/terms">{{ 'lorbetid.common.terms' | t }}</a>
+        <a class="footer-link" href="/pages/refund-policy">{{ 'lorbetid.common.refund_policy' | t }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; {{ 'now' | date: '%Y' }} LORBETID</span>
+    <span>{{ 'lorbetid.common.shipping_sweden_only' | t }}</span>
+    <span>{{ section.settings.bottom_badge }}</span>
+    <a href="#top">{{ 'lorbetid.common.back_to_top' | t }}</a>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "LORBETID footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu_shop",
+      "label": "Shop column menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_help",
+      "label": "Help column menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_company",
+      "label": "Company column menu"
+    },
+    {
+      "type": "text",
+      "id": "bottom_badge",
+      "label": "Bottom bar badge",
+      "default": "LORBETID.COM"
+    },
+    { "type": "url", "id": "social_instagram", "label": "Instagram URL" },
+    { "type": "url", "id": "social_tiktok", "label": "TikTok URL" },
+    { "type": "url", "id": "social_facebook", "label": "Facebook URL" },
+    { "type": "url", "id": "social_youtube", "label": "YouTube URL" }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

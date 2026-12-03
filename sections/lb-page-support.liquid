@@ -1,0 +1,24 @@
+<section class="section narrow">
+  <h1>{% if page.title != blank %}{{ page.title }}{% else %}How can we help?{% endif %}</h1>
+  {%- if page.content != blank -%}
+    {{ page.content }}
+  {%- else -%}
+    <p>Find delivery information, size guidance and answers to common questions.</p>
+    <p>We currently ship only within Sweden.</p>
+  {%- endif -%}
+  <div class="support-links">
+    <a class="support-link" href="/pages/size-guide">Size guide {% render 'lb-icon', name: 'arrow' %}</a>
+    <a class="support-link" href="/pages/shipping">Shipping {% render 'lb-icon', name: 'arrow' %}</a>
+    <a class="support-link" href="/pages/returns">Returns {% render 'lb-icon', name: 'arrow' %}</a>
+    <a class="support-link" href="/pages/contact">Contact {% render 'lb-icon', name: 'arrow' %}</a>
+    <a class="support-link" href="/pages/faq">FAQ {% render 'lb-icon', name: 'arrow' %}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Support page",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,17 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "lb_header": {
+      "type": "lb-header",
+      "settings": {
+        "announcement_1": "Premiumkänsla. Utan premiumpriset.",
+        "announcement_2": "Frakt 49 kr. Fri frakt på ordrar över 349 kr.",
+        "menu": "main-menu"
+      }
+    }
+  },
+  "order": [
+    "lb_header"
+  ]
+}

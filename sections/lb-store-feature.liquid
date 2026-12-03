@@ -1,0 +1,46 @@
+{%- liquid
+  assign featured_product = section.settings.product
+  assign feature_link = section.settings.link
+  if featured_product != blank and feature_link == blank
+    assign feature_link = featured_product.url
+  endif
+  if feature_link == blank
+    assign feature_link = '#'
+  endif
+-%}
+<section class="store-feature">
+  <a class="feature-photo" href="{{ feature_link }}">
+    {%- if section.settings.image != blank -%}
+      <img src="{{ section.settings.image | image_url: width: 1500 }}" alt="{{ section.settings.image.alt | escape }}" width="1200" height="1500" loading="lazy">
+    {%- elsif featured_product != blank and featured_product.featured_image -%}
+      <img src="{{ featured_product.featured_image | image_url: width: 1500 }}" alt="{{ featured_product.title | escape }}" width="1200" height="1500" loading="lazy">
+    {%- else -%}
+      <img src="{{ 'lb-1786611817478-3.webp' | asset_url }}" alt="Taupe off-shoulder lounge set" width="1200" height="1500" loading="lazy">
+    {%- endif -%}
+  </a>
+  <div class="feature-copy">
+    <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+    <h2>{{ section.settings.heading | newline_to_br }}</h2>
+    <p>{{ section.settings.text }}</p>
+    <a class="button" href="{{ feature_link }}">{{ section.settings.button_label }} {% render 'lb-icon', name: 'arrow' %}</a>
+    <span class="feature-note">{{ section.settings.note }}</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature",
+  "tag": "div",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Featured product" },
+    { "type": "image_picker", "id": "image", "label": "Image (overrides product image)" },
+    { "type": "url", "id": "link", "label": "Link (overrides product link)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Lediga stunder" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Ett nytt\ntempo." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "En off-shoulder-ringning. En vida silhuett. Möt matchningssetet för dina lediga dagar." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Utforska lounge-setet" },
+    { "type": "text", "id": "note", "label": "Footnote", "default": "Off-shoulder Lounge Set / Taupe" }
+  ],
+  "presets": [{ "name": "Feature" }]
+}
+{% endschema %}

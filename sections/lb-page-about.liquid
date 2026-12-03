@@ -1,0 +1,41 @@
+<section class="about-layout">
+  <div>
+    {%- if page.content != blank -%}
+      <h1>{{ page.title }}</h1>
+      {{ page.content }}
+    {%- else -%}
+      <span class="eyebrow">Meet LORBETID</span>
+      <h1>Premium feel.<br>Without the<br>premium price.</h1>
+      <p>Gym and fitness apparel for women and men. A focused collection of sets, rompers, shorts and training essentials.</p>
+      <p>Clean lines. Considered details. A rotation that feels like you.</p>
+    {%- endif -%}
+    <div class="cta-pair">
+      <a class="button" href="/collections/women">Shop Women {% render 'lb-icon', name: 'arrow' %}</a>
+      <a class="button" href="/collections/men">Shop Men {% render 'lb-icon', name: 'arrow' %}</a>
+    </div>
+  </div>
+  {%- if section.settings.image != blank -%}
+    <img src="{{ section.settings.image | image_url: width: 1536 }}" alt="{{ section.settings.image.alt | escape }}" width="1536" height="1024">
+  {%- else -%}
+    <img src="{{ 'lb-1777544363600-10.webp' | asset_url }}" alt="Forest green matching top and leggings" width="1536" height="1024">
+  {%- endif -%}
+</section>
+
+<section class="final-cta dark">
+  <span class="eyebrow">Your next session starts here</span>
+  <h2>Ready when you are.</h2>
+  <div class="cta-pair">
+    <a class="button" href="/collections/women">Shop Women {% render 'lb-icon', name: 'arrow' %}</a>
+    <a class="button" href="/collections/men">Shop Men {% render 'lb-icon', name: 'arrow' %}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About page",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Side image" }
+  ]
+}
+{% endschema %}

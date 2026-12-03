@@ -1,0 +1,71 @@
+<section class="mock-hero">
+  {%- if section.settings.image != blank -%}
+    <img src="{{ section.settings.image | image_url: width: 2400 }}" alt="{{ section.settings.image.alt | default: 'Athlete in black activewear in a gym — LORBETID campaign' | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" fetchpriority="high">
+  {%- else -%}
+    <img src="{{ 'lb-campaign-hero.png' | asset_url }}" alt="Athlete in black activewear in a gym — LORBETID campaign" width="1774" height="887" fetchpriority="high">
+  {%- endif -%}
+  <div class="mock-hero-copy">
+    <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+    <h1>{{ section.settings.heading | newline_to_br }}</h1>
+    <p>{{ section.settings.subheading | newline_to_br }}</p>
+    <div class="cta-pair">
+      <a class="button" href="{{ section.settings.cta_1_link | default: '/collections/women' }}">{{ section.settings.cta_1_label }} {% render 'lb-icon', name: 'arrow' %}</a>
+      <a class="button" href="{{ section.settings.cta_2_link | default: '/collections/men' }}">{{ section.settings.cta_2_label }} {% render 'lb-icon', name: 'arrow' %}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Campaign image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Premium träningskläder"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Premiumkänsla.\nUtan\npremiumpriset."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Kläder för varje träningspass,\nvarje mål och varje version av dig."
+    },
+    {
+      "type": "text",
+      "id": "cta_1_label",
+      "label": "Button 1 label",
+      "default": "Shoppa Dam"
+    },
+    {
+      "type": "url",
+      "id": "cta_1_link",
+      "label": "Button 1 link"
+    },
+    {
+      "type": "text",
+      "id": "cta_2_label",
+      "label": "Button 2 label",
+      "default": "Shoppa Herr"
+    },
+    {
+      "type": "url",
+      "id": "cta_2_link",
+      "label": "Button 2 link"
+    }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

@@ -1,0 +1,57 @@
+{%- assign messages = section.settings.announcement_1 | append: '|||' | append: section.settings.announcement_2 | split: '|||' -%}
+<div class="announcement" data-messages='{{ messages | json }}'>
+  <span class="announcement-text">{{ section.settings.announcement_1 }}</span>
+  <button class="announcement-toggle" type="button" aria-label="{{ 'lorbetid.announcement.pause' | t }}" aria-pressed="false"><span aria-hidden="true">&#8545;</span></button>
+</div>
+<header class="header">
+  <button class="icon-button mobile-only" data-action="menu" aria-label="{{ 'lorbetid.common.explore' | t }}">{% render 'lb-icon', name: 'menu' %}</button>
+  {% render 'lb-logo', variant: 'beige' %}
+  <nav aria-label="Main navigation">
+    {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+      {%- for link in linklists[section.settings.menu].links -%}
+        <a class="nav-link" href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a class="nav-link" href="/collections/men">{{ 'lorbetid.nav.men' | t }}</a>
+      <a class="nav-link" href="/collections/women">{{ 'lorbetid.nav.women' | t }}</a>
+      <a class="nav-link" href="/pages/support">{{ 'lorbetid.nav.support' | t }}</a>
+    {%- endif -%}
+  </nav>
+  <div class="utilities">
+    <button class="region-button" data-action="region" aria-label="{{ 'lorbetid.region.language_currency' | t }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>{{ localization.language.iso_code | upcase | default: 'EN' }} / {{ localization.country.currency.iso_code | default: shop.currency }}</span>
+    </button>
+    <button class="icon-button desktop-only" data-action="search" aria-label="{{ 'lorbetid.common.search' | t }}">{% render 'lb-icon', name: 'search' %}</button>
+    <a class="icon-button desktop-only" href="{{ routes.account_url }}" aria-label="{{ 'lorbetid.common.account' | t }}">{% render 'lb-icon', name: 'user' %}</a>
+    <button class="bag-button" data-action="bag" aria-label="{{ 'lorbetid.common.your_bag' | t: count: cart.item_count }}">{% render 'lb-icon', name: 'bag' %}<span class="bag-count">{{ cart.item_count }}</span></button>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "LORBETID header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement_1",
+      "label": "Announcement 1",
+      "default": "Premium feel. Without the premium price."
+    },
+    {
+      "type": "text",
+      "id": "announcement_2",
+      "label": "Announcement 2",
+      "default": "Shipping is 49kr. All orders over 349kr get free shipping."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

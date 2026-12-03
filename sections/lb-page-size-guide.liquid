@@ -1,0 +1,28 @@
+<section class="section narrow">
+  {%- if page.content != blank -%}
+    <h1>{{ page.title }}</h1>
+    {{ page.content }}
+  {%- else -%}
+    <span class="eyebrow">Fit comes first</span>
+    <h1>Find your fit.</h1>
+    <p>Use a soft measuring tape and keep it level without pulling it tight.</p>
+    <div class="measure-steps">
+      <p><b>01 / WAIST</b> Measure around your natural waist.</p>
+      <p><b>02 / HIPS</b> Measure around the fullest part of your hips.</p>
+      <p><b>03 / COMPARE</b> Use the confirmed size chart for the specific piece.</p>
+    </div>
+    <div class="notice">
+      <h3>Product charts coming soon</h3>
+      <p>Measurements, fit notes and model sizes have not been supplied. The sizes displayed in this preview are examples, not verified availability or fit guidance.</p>
+    </div>
+  {%- endif -%}
+  <a class="text-link" href="/pages/contact">Ask about sizing</a>
+</section>
+
+{% schema %}
+{
+  "name": "Size guide",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

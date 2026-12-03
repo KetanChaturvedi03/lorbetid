@@ -1,0 +1,36 @@
+<section class="section narrow">
+  <span class="eyebrow">{{ 'lorbetid.common.search' | t }}</span>
+  <h1>{{ 'lorbetid.search.find_next_piece' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="inline-form" style="margin-bottom:36px">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Try sets, shorts, mint…" autocomplete="off" aria-label="Search the collection">
+    <button class="button" type="submit">Search {% render 'lb-icon', name: 'search' %}</button>
+  </form>
+  {%- if search.performed -%}
+    <p class="result-count" role="status">{{ search.results.size }} results</p>
+    {%- if search.results.size > 0 -%}
+      <div class="product-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'lb-product-card', product: item %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="empty-state">
+        <h3>{{ 'lorbetid.search.no_results' | t }}</h3>
+        <p>{{ 'lorbetid.search.try_color' | t }}</p>
+        <a class="button" href="/collections/women">{{ 'lorbetid.common.shop_women' | t }}</a>
+        <a class="button" href="/collections/men">{{ 'lorbetid.common.shop_men' | t }}</a>
+        <a class="button" href="/collections/new-in">{{ 'lorbetid.common.shop_new_in' | t }}</a>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Search",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}
